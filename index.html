@@ -75,7 +75,7 @@ const cookies = [
 ];
 const rupiah=n=>"Rp"+n.toLocaleString("id-ID");
 const products=document.getElementById("products"),orderRows=document.getElementById("orderRows");
-function cookieImage(id){return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=80`}
+function cookieImage(id){return id;}
 function renderProducts(filter="all"){products.innerHTML="";cookies.forEach((c,i)=>{if(filter!=="all"&&c.category!==filter)return;const card=document.createElement("article");card.className="product reveal";card.innerHTML=`<span class="number">${String(i+1).padStart(2,"0")} ✦</span><img loading="lazy" src="${cookieImage(c.img)}" alt="${c.name}"><h3>${c.name}</h3><p>${c.desc}</p><div class="product-bottom"><span class="price">${rupiah(c.price)}</span><button class="add-btn" data-add="${i}">+ Add</button></div>`;products.appendChild(card)});observeReveals()}
 function renderOrderRows(){orderRows.innerHTML=cookies.map((c,i)=>`<div class="order-row"><span>${c.name}<br><small style="color:#8ba0ae">${rupiah(c.price)} each</small></span><input aria-label="Quantity ${c.name}" type="number" min="0" max="99" value="0" data-qty="${i}"><span class="line-price" id="line${i}">${rupiah(0)}</span></div>`).join("");orderRows.querySelectorAll("input").forEach(el=>el.addEventListener("input",updateTotal))}
 function updateTotal(){let total=0;cookies.forEach((c,i)=>{const q=Math.max(0,Math.min(99,Number(document.querySelector(`[data-qty="${i}"]`).value)||0));total+=q*c.price;document.getElementById("line"+i).textContent=rupiah(q*c.price)});document.getElementById("totalPrice").textContent=rupiah(total);return total}
