@@ -84,7 +84,7 @@ document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
 document.getElementById("orderForm").addEventListener("submit",e=>{e.preventDefault();const total=updateTotal();if(total<=0){alert("Please choose at least one cookie flavor and quantity.");return}if(WHATSAPP_NUMBER.includes("X")){alert("Website setup needed: please replace WHATSAPP_NUMBER in the HTML with your shop's WhatsApp number first.");return}
 const selected=cookies.map((c,i)=>{const q=Number(document.querySelector(`[data-qty="${i}"]`).value)||0;return q?`• ${c.name} x ${q} = ${rupiah(c.price*q)}`:null}).filter(Boolean);
 const msg=`Hello Starry Bites! ✦ I'd like to place an order.\n\nCUSTOMER DETAILS\nName: ${document.getElementById("custName").value}\nWhatsApp: ${document.getElementById("custPhone").value}\nOrder method: ${document.getElementById("orderType").value}\nOrder date: ${document.getElementById("orderDate").value}\nAddress / pickup location: ${document.getElementById("custAddress").value}\n\nMY COOKIES ORDER\n${selected.join("\n")}\n\nEstimated total: ${rupiah(total)}\nAdditional notes: ${document.getElementById("notes").value||"-"}\n\nThank you! ♡`;
-window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+window.open(`https://wa.me/${088225780835}?text=${encodeURIComponent(msg)}`,"_blank");
 });
 document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("open"));
 document.querySelectorAll(".navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open")));
